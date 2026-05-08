@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHIP-8 Emulator & Debugger</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="top-bar">
+            <h1>CHIP-8 Emulator</h1>
+            <div class="controls">
+                <select id="game-select">
+                    <option value="" disabled selected>Select a game...</option>
+                </select>
+                <button id="reset" class="btn">Reset</button>
+                <button id="pause" class="btn">Pause</button>
+                <button id="step" class="btn">Step</button>
+                <div class="speed-control">
+                    <label for="clock_speed">Clock:</label>
+                    <input id="clock_speed" type="range" min="1" max="2000" value="700">
+                    <span id="speed-val">700 Hz</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <div class="left-col">
+                <div class="screen-wrap">
+                    <canvas id="screen" width="640" height="320"></canvas>
+                    <div class="keypad" id="keypad">
+                        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="C">C</button>
+                        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="D">D</button>
+                        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="E">E</button>
+                        <button data-key="A">A</button><button data-key="0">0</button><button data-key="B">B</button><button data-key="F">F</button>
+                    </div>
+                </div>
+
+                <div class="panels-row">
+                    <div class="panel registers">
+                        <h3>Registers</h3>
+                        <div class="reg-grid" id="registers"></div>
+                        <div class="reg-special">
+                            <div><span>I</span><span id="reg-I">0000</span></div>
+                            <div><span>PC</span><span id="reg-PC">0200</span></div>
+                            <div><span>SP</span><span id="reg-SP">00</span></div>
+                            <div><span>DT</span><span id="reg-DT">00</span></div>
+                            <div><span>ST</span><span id="reg-ST">00</span></div>
+                        </div>
+                    </div>
+                    <div class="panel stack">
+                        <h3>Stack</h3>
+                        <div class="stack-list" id="stack"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="panel memory">
+                    <h3>Memory</h3>
+                    <div class="mem-wrap">
+                        <table id="mem">
+                            <tr class="mem-header">
+                                <th></th>
+                                <th>00</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th>07</th>
+                                <th>08</th><th>09</th><th>0A</th><th>0B</th><th>0C</th><th>0D</th><th>0E</th><th>0F</th>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel disasm">
+                    <h3>Disassembly</h3>
+                    <div class="asm-wrap">
+                        <div id="asm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-info" id="game-info">
+            <h2 id="game-title">Select a game to start</h2>
+            <p id="game-desc">Choose a ROM from the dropdown above.</p>
+        </div>
+    </div>
+
+    <script src="extra.js"></script>
+    <script src="instructionSet.js"></script>
+    <script src="chip8.js"></script>
+    <script src="system.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
